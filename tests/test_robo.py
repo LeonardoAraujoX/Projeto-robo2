@@ -242,8 +242,26 @@ class TestResolver(unittest.TestCase):
                 self.assertNotIn("Infinity", saida)
                 self.assertNotIsInstance(resultado["custo"], float)
 
-    def test_entrada_que_nao_e_texto(self):
-        self.assertEqual(resolver({"custos": [[1]]})["status"], "entrada_invalida")
+    def test_aceita_dicionario_como_na_aula_4(self):
+        # resolver(dados) da Aula 4 recebe o dicionário já lido do JSON.
+        self.assertEqual(resolver({"custos": GRADE_EXEMPLO}),
+                         {"status": "ok", "custo": 11, "caminho": CAMINHO_EXEMPLO})
+        self.assertEqual(resolver({"custos": [[1, N], [N, 1]]}),
+                         {"status": "sem_caminho", "custo": None, "caminho": []})
+        # Texto e dicionário dão sempre a mesma resposta.
+        for _, entrada, *_ in CASOS_PROFESSOR + CASOS_GRUPO:
+            try:
+                dados = json.loads(entrada)
+            except ValueError:
+                continue
+            with self.subTest(entrada=entrada):
+                self.assertEqual(resolver(dados)["status"], resolver(entrada)["status"])
+                self.assertEqual(resolver(dados).get("caminho"), resolver(entrada).get("caminho"))
+
+    def test_entrada_de_outro_tipo_e_invalida(self):
+        for entrada in [None, 42, [[1, 2]], {"matriz": [[1]]}, {"custos": [[True]]}]:
+            with self.subTest(entrada=entrada):
+                self.assertEqual(resolver(entrada)["status"], "entrada_invalida")
 
     def test_outras_chaves_sao_ignoradas(self):
         resultado = resolver('{"custos": [[1, 2]], "nome": "teste"}')

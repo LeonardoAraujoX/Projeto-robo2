@@ -17,7 +17,7 @@ projeto_robo/
 │                       (+ recursivo, guloso e contar_chamadas da Entrega 1, contar_celulas)
 └── medicao.py        ← medição de chamadas, células e tempos (tarefa 5)
 tests/
-└── test_robo.py      ← 28 testes automáticos (unittest)
+└── test_robo.py      ← 29 testes automáticos (unittest)
 relatorio/
 └── gerar_relatorio.py ← gera entrega/entrega2_grupo03.pdf executando o código
 entrega/
@@ -42,7 +42,7 @@ python relatorio/gerar_relatorio.py   # (pip install reportlab)
 python empacotar.py
 ```
 
-O resultado esperado dos testes termina com `Ran 28 tests` e `OK`.
+O resultado esperado dos testes termina com `Ran 29 tests` e `OK`.
 
 ## Contrato
 
@@ -87,8 +87,9 @@ Casa (1, 2): o guloso via 1 (direita) contra 1 (baixo), empate, e ia para a
 direita. A tabela vê `C(1,3) = 13` contra `C(2,2) = 4` e desce.
 
 ### `reconstruir(C)` e `resolver(entrada)`
-`reconstruir` segue a tabela a partir de `(0, 0)`. `resolver` valida o texto
-JSON (mesmas regras da Entrega 1), monta a tabela e devolve o contrato. O ∞
+`reconstruir` segue a tabela a partir de `(0, 0)`. `resolver` aceita o texto
+JSON ou o dicionário já lido (como o `resolver(dados)` da Aula 4), valida com as
+mesmas regras da Entrega 1, monta a tabela e devolve o contrato. O ∞
 nunca sai de `resolver`: vira `None`/`null`.
 
 ### Testes

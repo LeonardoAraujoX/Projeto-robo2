@@ -247,6 +247,9 @@ def montar():
                 "para baixo, os trechos nunca se cruzam nem voltam, então as soluções ótimas "
                 "das vizinhas podem ser combinadas sem conflito."),
              Paragraph("As cinco perguntas (receita da Aula 6)", S["h2"]),
+             p("A receita da Aula 6 pede, antes de programar, cinco respostas: estado, "
+               "recorrência, casos base, ordem de preenchimento e reconstrução; o custo sai "
+               "de células × trabalho por célula. Para o robô:"),
              li("<b>Estado:</b> C(i, j) guarda o <b>menor custo total</b> de uma rota que "
                 "começa na casa (i, j) (contando o custo dela) e termina na chegada "
                 "(m − 1, n − 1). Quando não existe rota a partir de (i, j), C(i, j) = ∞. "
@@ -259,7 +262,8 @@ def montar():
              li("<b>Casos base:</b> (a) chegada livre: C(m − 1, n − 1) = custo(m − 1, n − 1); "
                 "(b) obstáculo: C(i, j) = ∞ (inclusive se a partida ou a chegada for "
                 "obstáculo); (c) posição fora da grade (j = n ou i = m): vale ∞, por isso "
-                "nunca é escolhida pelo min."),
+                "nunca é escolhida pelo min. (É o mesmo que a linha e a coluna extras cheias "
+                "de ∞ usadas na Aula 6; no nosso código isso é feito com um teste de limite.)"),
              li("<b>Ordem de preenchimento:</b> linhas de baixo para cima (i = m − 1 até 0) "
                 "e, dentro de cada linha, colunas da direita para a esquerda (j = n − 1 até "
                 "0). C(i, j) depende só de C(i, j + 1), que está na mesma linha mais à "
@@ -276,7 +280,7 @@ def montar():
                 "certo porque, em cada casa, só vamos para baixo quando a direita é "
                 "estritamente pior; logo, comparada com qualquer outra rota ótima, no "
                 "primeiro ponto em que elas diferem a nossa é a que vai para a direita."),
-             Paragraph("Custo em tempo e memória", S["h2"]),
+             KeepTogether([Paragraph("Custo em tempo e memória", S["h2"]),
              p("A tabela tem <b>m · n células</b> e cada uma faz um <b>trabalho constante</b> "
                "(ler duas vizinhas, um min e uma soma). Tempo: m · n × O(1) = "
                "<b>O(m · n)</b>. Memória: a tabela inteira, <b>O(m · n)</b>, que é "
@@ -285,7 +289,7 @@ def montar():
                "pedido, daria para guardar apenas uma linha, O(n) de memória, mas aí não "
                "seria possível reconstruir a rota.) Na Entrega 1, a recursão fazia "
                "C(m + n, m) − 1 chamadas em uma grade sem obstáculos, um número que cresce "
-               "exponencialmente."),
+               "exponencialmente.")]),
              CondPageBreak(9 * cm)]
 
     # ---------------- 2. Tabela ----------------
@@ -391,7 +395,9 @@ def tabulado(mapa):
                f"{c(caminho_txt(rota))}, que soma "
                f"{' + '.join(str(G[i][j]) for i, j in rota)} = {C[0][0]}."),
              Preformatted(codigo_rec, S["code"]),
-             p(f"{c('resolver(entrada)')} continua com a mesma validação da Entrega 1 "
+             p(f"{c('resolver(entrada)')} aceita o texto JSON (como na Entrega 1) ou o "
+               "dicionário já lido do JSON (como o resolver(dados) da Aula 4) e "
+               "continua com a mesma validação da Entrega 1 "
                f"(função {c('validar')}: JSON bem formado, objeto com a chave custos, lista "
                "não vazia de linhas não vazias e do mesmo tamanho, valores inteiros positivos "
                "ou null). Depois monta a tabela; se C[0][0] = ∞ devolve "

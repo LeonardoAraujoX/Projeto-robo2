@@ -249,19 +249,22 @@ def reconstruir(C):
 # Função de contrato
 # ---------------------------------------------------------------------------
 def resolver(entrada):
-    """Recebe o TEXTO JSON da entrada e devolve um dicionário de resultado.
+    """Recebe a entrada e devolve um dicionário de resultado.
+
+    A entrada pode ser o TEXTO JSON (como na Entrega 1) ou o dicionário já
+    lido do JSON (como no resolver(dados) da Aula 4). As regras são as mesmas.
 
     {"status": "ok", "custo": <inteiro>, "caminho": [[0, 0], ..., [m-1, n-1]]}
     {"status": "sem_caminho", "custo": None, "caminho": []}
     {"status": "entrada_invalida", "erro": "<mensagem>"}
     """
-    if not isinstance(entrada, str):
-        return {"status": "entrada_invalida", "erro": "a entrada deve ser um texto JSON"}
-
-    try:
-        dados = json.loads(entrada)
-    except (ValueError, RecursionError) as erro:
-        return {"status": "entrada_invalida", "erro": f"JSON mal formado: {erro}"}
+    if isinstance(entrada, str):
+        try:
+            dados = json.loads(entrada)
+        except (ValueError, RecursionError) as erro:
+            return {"status": "entrada_invalida", "erro": f"JSON mal formado: {erro}"}
+    else:
+        dados = entrada
 
     if not isinstance(dados, dict):
         return {"status": "entrada_invalida",
